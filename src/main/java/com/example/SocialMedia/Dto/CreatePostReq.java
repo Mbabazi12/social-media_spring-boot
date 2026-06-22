@@ -2,7 +2,6 @@ package com.example.SocialMedia.Dto;
 
 
 import com.example.SocialMedia.Model.VisibilityEnum;
-import com.example.SocialMedia.Model.VisibilityEnum;
 import jakarta.validation.constraints.*;
 
 import lombok.*;
