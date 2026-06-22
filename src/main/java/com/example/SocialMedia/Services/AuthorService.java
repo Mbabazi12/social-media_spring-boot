@@ -97,21 +97,24 @@ public class AuthorService {
     }
 
 
-    public List<Author> getAllAuthors() {
+    public List<AuthorRes> getAllAuthors() {
 
-        return authorRepository.findAll();
+        return authorRepository.findAll()
+                .stream()
+                .map(author -> mapToAuthorResponse(author, "Author retrieved successfully"))
+                .toList();
     }
 
 
-    public List<Author> getAuthorsByPeriod(
+    public List<AuthorRes> getAuthorsByPeriod(
             LocalDateTime startDate,
             LocalDateTime endDate
     ) {
 
-        return authorRepository.findByCreatedAtBetween(
-                startDate,
-                endDate
-        );
+        return authorRepository.findByCreatedAtBetween(startDate, endDate)
+                .stream()
+                .map(author -> mapToAuthorResponse(author, "Author retrieved successfully"))
+                .toList();
     }
 
 
